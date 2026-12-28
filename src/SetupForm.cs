@@ -44,7 +44,8 @@ class Question
                 new Option("auto", "Automatyczny", "Działa bez pytania, a ryzykowne działania ocenia osobne zabezpieczenie"),
                 new Option("acceptEdits", "Edycja bez pytania", "Pliki zmienia sam, o inne polecenia pyta"),
                 new Option("default", "Pytaj", "Pyta przed zmianami i poleceniami"),
-                new Option("plan", "Najpierw plan", "Czyta i proponuje plan, zanim coś zmieni")),
+                new Option("plan", "Najpierw plan", "Czyta i proponuje plan, zanim coś zmieni"),
+                new Option(Core.FullAccess, "Pełny dostęp", "O nic nie pyta. Działa tylko w oknach otwartych z menu folderu")),
             new Question("Theme", "Wygląd", "Kolory tekstu w terminalu.",
                 new Option("dark", "Ciemny", ""),
                 new Option("light", "Jasny", ""),
@@ -231,7 +232,7 @@ class SetupForm : Form
                 () => { if (!Core.HasPwsh) Core.InstallPwsh(t => Set(1, t, Accent)); },
                 () => { if (Core.FindClaude() == null) Core.InstallClaude(); },
                 () => Core.SaveSettings(answers),
-                () => restart = Core.InstallMenu(answers["Trust"]),
+                () => restart = Core.InstallMenu(answers["Trust"], answers["Mode"]),
                 () =>
                 {
                     if (!Core.LoggedIn()) { Set(5, "dokończ w przeglądarce…", Accent); Core.Login(); }

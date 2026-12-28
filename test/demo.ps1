@@ -24,7 +24,7 @@ Write-Host 'Ustawienia i menu...'
 $answers = New-Object 'Collections.Generic.Dictionary[string,string]'
 @{ Language = 'polish'; Model = 'default'; Voice = 'off'; Mode = 'default'; Theme = 'dark' }.GetEnumerator() | ForEach-Object { $answers[$_.Key] = $_.Value }
 Invoke-Core SaveSettings @(, $answers)
-Invoke-Core InstallMenu @('1')
+Invoke-Core InstallMenu @('1', 'default')
 Copy-Item $exe "$env:LOCALAPPDATA\Programs\ClaudeCodeMenu\Setup.exe" -Force # instalator zapisał tam program, który go wywołał, czyli PowerShell
 
 $suffix = '0' * 20

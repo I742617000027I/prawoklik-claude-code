@@ -1,5 +1,5 @@
 # Uruchamiany w terminalu po kliknięciu "Claude Code": startuje Claude, a jeśli tak wybrano w kreatorze, najpierw oznacza folder jako zaufany.
-param([string]$Claude, [string]$Trust = '0')
+param([string]$Claude, [string]$Trust = '0', [string]$Mode = '')
 
 function Set-FolderTrust {
     $folder = (Get-Location).ProviderPath
@@ -46,4 +46,11 @@ function Set-FolderTrust {
 
 # Gdy zapis się nie uda, Claude po prostu zapyta o zaufanie jak zwykle.
 try { if ($Trust -eq '1') { Set-FolderTrust } } catch { Write-Warning "Nie udało się zapisać zaufania: $($_.Exception.Message)" }
-& $Claude
+
+# Zasada pracy w tle dla okien otwartych z menu. Bez cudzysłowów, żeby przeszła też przez claude.cmd.
+$background = 'The user keeps using this computer while you work. Work in the background: prefer command-line tools, direct file edits, web search and headless browsers. ' +
+    'Do not move the mouse, send keystrokes, use the clipboard or open windows that take focus. If a task cannot be done without that, explain why and ask first. ' +
+    'Opening a window is fine when the user asks to see or run something.'
+$options = @('--append-system-prompt', $background)
+if ($Mode) { $options += '--permission-mode', $Mode }
+& $Claude @options

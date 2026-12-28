@@ -33,6 +33,11 @@
 - od razu ustawia właściwy folder,
 - może sam oznaczać kliknięty folder jako zaufany, żeby Claude o to nie pytał. Wybierasz to w kreatorze.
 
+### 🔓 Pracuje bez ciągłego pytania o zgodę
+- w kreatorze możesz wybrać **Pełny dostęp**. Claude sam zmienia pliki, uruchamia polecenia i pobiera z sieci to, czego potrzebuje,
+- pełny dostęp działa tylko w oknach otwartych z menu folderu. Inne sesje Claude Code zostają bez zmian,
+- Claude dostaje zasadę, żeby pracować w tle i nie zajmować myszy, klawiatury ani schowka. Jeśli bez tego się nie da, ma najpierw zapytać.
+
 ### 🖼️ Pokazuje wklejone obrazy
 - **Ctrl+V** wkleja zrzut z narzędzia Wycinanie (Win+Shift+S) i każdy inny skopiowany obraz,
 - w jednej wiadomości możesz przeplatać tekst i obrazy; sprawdzone z dziesięcioma naraz,
@@ -74,6 +79,9 @@ Nowszą wersję instaluje się tak samo, bez odinstalowywania poprzedniej. Najpi
 - **Terminal** instaluje się w najnowszej wersji. Gdy nie da się jej pobrać, instalator użyje kopii, którą ma w sobie.
 - **Podgląd obrazów** czyta tylko obrazy wklejone do rozmowy i niczego nie wysyła do sieci.
 - **Twój Windows Terminal** zostaje bez zmian.
+
+> [!WARNING]
+> **Pełny dostęp** wyłącza pytania o zgodę. Claude może wtedy zmienić lub usunąć każdy plik, do którego Ty masz dostęp, także poza klikniętym folderem. Ważne rzeczy trzymaj w kopii zapasowej. Przy pierwszym uruchomieniu Claude Code może poprosić o potwierdzenie: wybierz **Yes, I accept**.
 
 > [!IMPORTANT]
 > Pliki w zaufanym folderze mogą same uruchamiać polecenia. Jeśli często pobierasz cudze projekty, wybierz w kreatorze **Pytaj w każdym nowym folderze**.

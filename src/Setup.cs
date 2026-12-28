@@ -21,10 +21,13 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("PrawoKlik dla Claude Code")]
 [assembly: AssemblyCompany("Łukasz Walczyński")]
 [assembly: AssemblyCopyright("© 2026 Łukasz Walczyński")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion(Core.AppVersion + ".0")]
 
 static class Core
 {
+    public const string AppVersion = "1.1.0";
+    // Tryb bez pytań o zgodę. Trafia do polecenia w menu, a nie do ustawień Claude Code, więc nie obejmuje innych sesji.
+    public const string FullAccess = "bypassPermissions";
     const string Clsid = "{E3A94C52-61D7-4B8E-A0F5-2C97B1D8640F}";
     const string ClsidKey = @"Software\Classes\CLSID\" + Clsid;
     const string HandlerKey = @"Software\Classes\Directory\Background\shellex\ContextMenuHandlers\ClaudeCode";
@@ -259,7 +262,7 @@ static class Core
     static string Quote(string s) { return "'" + s.Replace("'", "''") + "'"; }
 
     // Zwraca true, gdy Eksplorator nadal używa starej biblioteki i trzeba go zrestartować.
-    public static bool InstallMenu(string trust)
+    public static bool InstallMenu(string trust, string mode)
     {
         string claude = FindClaude();
         Directory.CreateDirectory(Dir);
@@ -283,9 +286,10 @@ static class Core
         using (var k = Registry.CurrentUser.CreateSubKey(SettingsKey))
         {
             // Skrypt wczytujemy jako tekst, żeby działał przy każdej ExecutionPolicy.
-            string args = "--single-instance=false --working-directory=inherit -e \"" + Pwsh + "\" -NoLogo -NoExit -Command \"& ([scriptblock]::Create((Get-Content -Raw -LiteralPath " + Quote(start) + "))) " + Quote(claude) + " " + trust + "\"";
+            string args = "--single-instance=false --working-directory=inherit -e \"" + Pwsh + "\" -NoLogo -NoExit -Command \"& ([scriptblock]::Create((Get-Content -Raw -LiteralPath " + Quote(start) + "))) " + Quote(claude) + " " + trust + (mode == FullAccess ? " " + mode : "") + "\"";
             k.SetValue("Program", Terminal);
             k.SetValue("Trust", trust);
+            k.SetValue("Mode", mode == FullAccess ? mode : "");
             k.SetValue("Arguments", args);
             k.SetValue("Icon", claude.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? claude : setup);
         }
@@ -303,7 +307,7 @@ static class Core
         using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
         {
             k.SetValue("DisplayName", "PrawoKlik dla Claude Code");
-            k.SetValue("DisplayVersion", "1.0.0");
+            k.SetValue("DisplayVersion", AppVersion);
             k.SetValue("Publisher", "Łukasz Walczyński");
             k.SetValue("InstallDate", DateTime.Now.ToString("yyyyMMdd"));
             k.SetValue("EstimatedSize", (int)(new DirectoryInfo(Dir).GetFiles("*", SearchOption.AllDirectories).Sum(x => x.Length) / 1024), RegistryValueKind.DWord); // w KB
@@ -329,8 +333,14 @@ static class Core
     public static Dictionary<string, string> CurrentAnswers()
     {
         var result = new Dictionary<string, string>();
+        bool fullAccess = false;
         using (var k = Registry.CurrentUser.OpenSubKey(SettingsKey))
-            if (k != null && k.GetValue("Trust") != null) result["Trust"] = k.GetValue("Trust").ToString();
+            if (k != null)
+            {
+                if (k.GetValue("Trust") != null) result["Trust"] = k.GetValue("Trust").ToString();
+                fullAccess = FullAccess.Equals(k.GetValue("Mode"));
+                if (fullAccess) result["Mode"] = FullAccess;
+            }
         string file = Path.Combine(Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR") ?? Path.Combine(Home, ".claude"), "settings.json");
         Dictionary<string, object> json = null;
         try { if (File.Exists(file)) json = new JavaScriptSerializer().DeserializeObject(File.ReadAllText(file)) as Dictionary<string, object>; }
@@ -343,7 +353,7 @@ static class Core
         add("Model", get(json, "model"));
         add("Theme", get(json, "theme"));
         object mode = get(get(json, "permissions") as Dictionary<string, object>, "defaultMode");
-        add("Mode", "manual".Equals(mode) ? "default" : mode);
+        if (!fullAccess) add("Mode", "manual".Equals(mode) ? "default" : mode);
         var voice = get(json, "voice") as Dictionary<string, object>;
         object enabled = get(voice, "enabled") ?? get(json, "voiceEnabled");
         if (enabled is bool)
@@ -368,7 +378,7 @@ static class Core
 
     public static void SaveSettings(Dictionary<string, string> answers)
     {
-        Configure(string.Join(" ", new[] { "Language", "Model", "Voice", "Mode", "Theme" }.Select(k => "-" + k + " " + answers[k])));
+        Configure(string.Join(" ", new[] { "Language", "Model", "Voice", "Mode", "Theme" }.Select(k => "-" + k + " " + (answers[k] == FullAccess ? "keep" : answers[k]))));
     }
 
     public static void FinishOnboarding() { Configure("-Onboarded"); }
