@@ -95,9 +95,11 @@ Okno, w którym działa Claude Code, to **[Noctty](https://github.com/amanthanvi
 
 Noctty powstał na bazie terminala [Ghostty](https://github.com/ghostty-org/ghostty), który stworzył Mitchell Hashimoto wraz ze współtwórcami.
 
-## Prawa autorskie
+## Licencja
 
-© 2026 Łukasz Walczyński. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie, rozpowszechnianie i sprzedaż programu lub jego kodu wymagają pisemnej zgody autora.
+© 2026 Łukasz Walczyński. Program jest dostępny na otwartej [licencji MIT](LICENSE). Możesz go używać, kopiować, zmieniać i udostępniać dalej, także we własnych projektach. Zachowaj tylko informację o autorze i treść licencji. Program jest udostępniany bez gwarancji.
+
+Zrobiłem to narzędzie dla siebie. Zrób własny fork i dostosuj je do swoich potrzeb.
 
 To nieoficjalny dodatek, niezwiązany z firmą Anthropic. Claude i Claude Code są znakami Anthropic. Instalator zawiera terminal [Noctty](https://github.com/amanthanvi/noctty) na [licencji MIT](docs/Noctty-LICENSE.txt).
 
