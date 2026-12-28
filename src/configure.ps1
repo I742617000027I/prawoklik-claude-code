@@ -36,7 +36,12 @@ try {
     if ($Onboarded) {
         # Motyw i logowanie są już za nami, więc Claude nie musi o nie pytać przy pierwszym starcie.
         $state = Join-Path ($custom ? $custom : $HOME) '.claude.json'
-        Edit-Json $state { param($j) $j['hasCompletedOnboarding'] = ConvertTo-Node $true }
+        Edit-Json $state {
+            param($j)
+            $j['hasCompletedOnboarding'] = ConvertTo-Node $true
+            # Strzałka w lewo przy pustym polu przenosi rozmowę w tło, a ta dalej blokuje folder. Wyłączamy ją, chyba że ktoś sam wybrał inaczej.
+            if (-not $j.ContainsKey('leftArrowOpensAgents')) { $j['leftArrowOpensAgents'] = ConvertTo-Node $false }
+        }
         exit 0
     }
 

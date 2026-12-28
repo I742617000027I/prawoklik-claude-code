@@ -38,6 +38,9 @@
 - pełny dostęp działa tylko w oknach otwartych z menu folderu. Inne sesje Claude Code zostają bez zmian,
 - Claude dostaje zasadę, żeby pracować w tle i nie zajmować myszy, klawiatury ani schowka. Jeśli bez tego się nie da, ma najpierw zapytać.
 
+> [!TIP]
+> Żeby zwolnić folder po pracy, wpisz `/exit` i zamknij okno. Instalator wyłącza w Claude Code skrót **←**, który przenosił rozmowę w tło i blokował folder. Włączysz go w `/config`, pozycja „← opens agents”.
+
 ### 🖼️ Pokazuje wklejone obrazy
 - **Ctrl+V** wkleja zrzut z narzędzia Wycinanie (Win+Shift+S) i każdy inny skopiowany obraz,
 - w jednej wiadomości możesz przeplatać tekst i obrazy; sprawdzone z dziesięcioma naraz,
