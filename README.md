@@ -78,6 +78,12 @@ Nowszą wersję instaluje się tak samo, bez odinstalowywania poprzedniej. Najpi
 > [!IMPORTANT]
 > Pliki w zaufanym folderze mogą same uruchamiać polecenia. Jeśli często pobierasz cudze projekty, wybierz w kreatorze **Pytaj w każdym nowym folderze**.
 
+## Podziękowania
+
+Okno, w którym działa Claude Code, to **[Noctty](https://github.com/amanthanvi/noctty)**, darmowy terminal dla Windows, który tworzy [amanthanvi](https://github.com/amanthanvi). To dzięki niemu obrazy widać bezpośrednio w terminalu. Jeśli podoba Ci się ten podgląd, zostaw gwiazdkę także w [repozytorium Noctty](https://github.com/amanthanvi/noctty).
+
+Noctty powstał na bazie terminala [Ghostty](https://github.com/ghostty-org/ghostty), który stworzył Mitchell Hashimoto wraz ze współtwórcami.
+
 ## Prawa autorskie
 
 © 2026 Łukasz Walczyński. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie, rozpowszechnianie i sprzedaż programu lub jego kodu wymagają pisemnej zgody autora.
