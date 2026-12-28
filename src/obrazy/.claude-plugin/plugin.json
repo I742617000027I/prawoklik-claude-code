@@ -1,0 +1,1 @@
+{ "name": "obrazy-w-rzedzie", "version": "0.1.0", "description": "Miniatury wklejonych obrazów w jednym rzędzie, przed wysłaniem i po nim", "types": "./types/index.d.ts" }
